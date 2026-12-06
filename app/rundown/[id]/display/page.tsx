@@ -102,6 +102,12 @@ export default async function DisplayPage({ params }: DisplayPageProps) {
           textColor: settings.text_color,
           logoUrl: settings.logo_url,
           transitionEffect: settings.transition_effect as DisplaySettingsWithDefaults["transitionEffect"],
+          timerWallpaper: {
+            enabled: settings.timer_wallpaper_enabled ?? DEFAULT_DISPLAY_SETTINGS.timerWallpaper.enabled,
+            mode: settings.timer_wallpaper_mode ?? DEFAULT_DISPLAY_SETTINGS.timerWallpaper.mode,
+            preset: settings.timer_wallpaper_preset ?? DEFAULT_DISPLAY_SETTINGS.timerWallpaper.preset,
+            customUrl: settings.timer_wallpaper_custom_url ?? DEFAULT_DISPLAY_SETTINGS.timerWallpaper.customUrl,
+          },
           createdAt: settings.created_at,
           updatedAt: settings.updated_at,
         }

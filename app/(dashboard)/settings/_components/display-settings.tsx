@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { wallpaperPresets } from "@/lib/timer/wallpapers"
+import { resolveWallpaperPreset, wallpaperPresets } from "@/lib/timer/wallpapers"
 import {
   Select,
   SelectContent,
@@ -97,7 +97,8 @@ export function DisplaySettings() {
 
   const watchedValues = form.watch()
   const wallpaper = watchedValues.timerWallpaper
-  const selectedWallpaper = wallpaperPresets.find((item) => item.value === wallpaper?.preset) ?? wallpaperPresets[1]
+  const resolvedPreset = wallpaper ? resolveWallpaperPreset(wallpaper) : "worship"
+  const selectedWallpaper = wallpaperPresets.find((item) => item.value === resolvedPreset) ?? wallpaperPresets[1]
 
   if (isLoading) {
     return (
