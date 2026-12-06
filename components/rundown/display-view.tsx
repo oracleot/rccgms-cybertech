@@ -5,6 +5,7 @@ import Image from "next/image"
 import confetti from "canvas-confetti"
 import { Maximize2 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { getWallpaperCss, resolveWallpaperPreset } from "@/lib/timer/wallpapers"
 import { parseLyrics } from "@/lib/rundown/lyrics-parser"
 import type { TimedAlertRule } from "@/lib/rundown/alert-settings"
 import { useDisplayReceiver } from "@/hooks/use-display-sync"
@@ -537,6 +538,11 @@ export function DisplayView({
     }
   }, [settings.transitionEffect])
 
+  const wallpaperPreset = resolveWallpaperPreset(settings.timerWallpaper)
+  const customWallpaper = settings.timerWallpaper.mode === "custom"
+    ? settings.timerWallpaper.customUrl
+    : null
+
   return (
     <div
       className={cn(
@@ -545,10 +551,20 @@ export function DisplayView({
       )}
       style={{
         backgroundColor: settings.backgroundColor,
+        backgroundImage: wallpaperPreset !== "none"
+          ? customWallpaper
+            ? `linear-gradient(rgba(5, 2, 18, .42), rgba(5, 2, 18, .72)), url(${customWallpaper})`
+            : getWallpaperCss(wallpaperPreset)
+          : undefined,
+        backgroundPosition: "center",
+        backgroundSize: customWallpaper ? "cover" : wallpaperPreset !== "none" ? "180% 180%" : undefined,
         color: settings.textColor,
         fontFamily: settings.fontFamily,
       }}
     >
+      {wallpaperPreset !== "none" && (
+        <div aria-hidden="true" className="timer-wallpaper-live pointer-events-none absolute inset-0 bg-black/20" />
+      )}
       {/* Bright red flash overlay — visual alert when time runs out */}
       <div
         className={cn(
