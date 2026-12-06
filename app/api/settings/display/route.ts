@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { updateDisplaySettingsSchema } from "@/lib/validations/settings"
 import { DEFAULT_DISPLAY_SETTINGS } from "@/types/settings"
+import { DEFAULT_TIMER_WALLPAPER_SETTINGS } from "@/lib/timer/wallpapers"
 import { PostgrestError } from "@supabase/supabase-js"
 
 // Type for display_settings table (not yet in generated types)
@@ -96,6 +97,12 @@ export async function GET() {
       textColor: settings.text_color,
       logoUrl: settings.logo_url,
       transitionEffect: settings.transition_effect,
+      timerWallpaper: {
+        enabled: settings.timer_wallpaper_enabled ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.enabled,
+        mode: settings.timer_wallpaper_mode ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.mode,
+        preset: settings.timer_wallpaper_preset ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.preset,
+        customUrl: settings.timer_wallpaper_custom_url ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.customUrl,
+      },
       createdAt: settings.created_at,
       updatedAt: settings.updated_at,
       isDefault: false,
@@ -160,6 +167,7 @@ export async function PUT(request: Request) {
       textColor,
       logoUrl,
       transitionEffect,
+      timerWallpaper,
     } = parsed.data
 
     // Upsert display settings
@@ -177,6 +185,10 @@ export async function PUT(request: Request) {
           text_color: textColor,
           logo_url: logoUrl ?? null,
           transition_effect: transitionEffect,
+          timer_wallpaper_enabled: timerWallpaper.enabled,
+          timer_wallpaper_mode: timerWallpaper.mode,
+          timer_wallpaper_preset: timerWallpaper.preset,
+          timer_wallpaper_custom_url: timerWallpaper.customUrl,
           updated_at: new Date().toISOString(),
         },
         {
@@ -206,6 +218,12 @@ export async function PUT(request: Request) {
       textColor: settings.text_color,
       logoUrl: settings.logo_url,
       transitionEffect: settings.transition_effect,
+      timerWallpaper: {
+        enabled: settings.timer_wallpaper_enabled ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.enabled,
+        mode: settings.timer_wallpaper_mode ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.mode,
+        preset: settings.timer_wallpaper_preset ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.preset,
+        customUrl: settings.timer_wallpaper_custom_url ?? DEFAULT_TIMER_WALLPAPER_SETTINGS.customUrl,
+      },
       createdAt: settings.created_at,
       updatedAt: settings.updated_at,
     })

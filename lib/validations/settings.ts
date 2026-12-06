@@ -4,6 +4,13 @@
 
 import { z } from "zod"
 
+const timerWallpaperSchema = z.object({
+  enabled: z.boolean(),
+  mode: z.enum(["automatic", "manual", "custom"]),
+  preset: z.enum(["none", "christmas", "easter", "worship"]),
+  customUrl: z.string().url("Enter a valid image URL").nullable(),
+})
+
 /**
  * Available font families for display
  */
@@ -47,6 +54,7 @@ export const updateDisplaySettingsSchema = z.object({
     .regex(hexColorRegex, "Text color must be a valid hex color (e.g., #FFFFFF)"),
   logoUrl: z.string().url("Please enter a valid URL").nullable().optional(),
   transitionEffect: z.enum(["fade", "slide", "none"]),
+  timerWallpaper: timerWallpaperSchema,
 })
 
 export type UpdateDisplaySettingsInput = z.infer<typeof updateDisplaySettingsSchema>

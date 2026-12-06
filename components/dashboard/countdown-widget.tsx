@@ -13,6 +13,8 @@ import {
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { BorderBeam } from "@/components/ui/border-beam"
 import { PulsatingButton } from "@/components/ui/pulsating-button"
+import { useDisplaySettings } from "@/hooks/use-display-settings"
+import { DEFAULT_TIMER_WALLPAPER_SETTINGS, getWallpaperCss, resolveWallpaperPreset } from "@/lib/timer/wallpapers"
 import Link from "next/link"
 
 interface CountdownWidgetProps {
@@ -31,6 +33,7 @@ export function CountdownWidget({
   serviceHour = 10,
   serviceMinute = 0,
 }: CountdownWidgetProps) {
+  const { settings: displaySettings } = useDisplaySettings()
   // Calculate time remaining without side effects - returns both time and isToday flag
   const calculateTimeRemaining = useCallback((): { time: TimeRemaining; isTodayService: boolean } => {
     const now = new Date()
@@ -94,6 +97,9 @@ export function CountdownWidget({
 
   const isUrgent = timeRemaining.totalHours < 24
   const isVeryUrgent = timeRemaining.totalHours < 6
+  const wallpaperSettings = displaySettings.timerWallpaper ?? DEFAULT_TIMER_WALLPAPER_SETTINGS
+  const wallpaperPreset = resolveWallpaperPreset(wallpaperSettings)
+  const customWallpaper = wallpaperSettings.mode === "custom" ? wallpaperSettings.customUrl : null
 
   return (
     <Card className={`relative overflow-hidden transition-all duration-500 ${
@@ -103,6 +109,21 @@ export function CountdownWidget({
           ? "bg-gradient-to-br from-violet-950/20 to-background border-violet-500/30" 
           : ""
     }`}>
+      {wallpaperPreset !== "none" && (
+        <div
+          aria-hidden="true"
+          className="timer-wallpaper-live pointer-events-none absolute inset-0 bg-cover bg-center opacity-75 transition-opacity duration-700"
+          style={{
+            backgroundImage: customWallpaper
+              ? `linear-gradient(rgba(5, 2, 18, .42), rgba(5, 2, 18, .72)), url(${customWallpaper})`
+              : getWallpaperCss(wallpaperPreset),
+            backgroundSize: customWallpaper ? "cover" : "180% 180%",
+          }}
+        />
+      )}
+      {wallpaperPreset !== "none" && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/20" />
+      )}
       {/* Border beam for urgent state */}
       {isUrgent && (
         <BorderBeam 

@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
+import { wallpaperPresets } from "@/lib/timer/wallpapers"
 import {
   Select,
   SelectContent,
@@ -53,6 +54,12 @@ export function DisplaySettings() {
       textColor: "#FFFFFF",
       logoUrl: null,
       transitionEffect: "fade",
+      timerWallpaper: {
+        enabled: true,
+        mode: "automatic",
+        preset: "worship",
+        customUrl: null,
+      },
     },
   })
 
@@ -66,6 +73,7 @@ export function DisplaySettings() {
         textColor: settings.textColor,
         logoUrl: settings.logoUrl,
         transitionEffect: settings.transitionEffect,
+        timerWallpaper: settings.timerWallpaper,
       })
     }
   }, [settings, form])
@@ -88,6 +96,8 @@ export function DisplaySettings() {
   }
 
   const watchedValues = form.watch()
+  const wallpaper = watchedValues.timerWallpaper
+  const selectedWallpaper = wallpaperPresets.find((item) => item.value === wallpaper?.preset) ?? wallpaperPresets[1]
 
   if (isLoading) {
     return (
@@ -296,6 +306,108 @@ export function DisplaySettings() {
               </FormItem>
             )}
           />
+
+          <div className="space-y-4 rounded-lg border p-4 sm:col-span-2">
+            <div>
+              <p className="text-sm font-medium">Timer wallpaper</p>
+              <p className="text-xs text-muted-foreground">
+                Give the dashboard countdown a seasonal or custom background.
+              </p>
+            </div>
+
+            <div
+              className="timer-wallpaper-live relative min-h-28 overflow-hidden rounded-lg border p-4 text-white"
+              style={{
+                backgroundImage: wallpaper?.mode === "custom" && wallpaper.customUrl
+                  ? `linear-gradient(rgba(5, 2, 18, .42), rgba(5, 2, 18, .72)), url(${wallpaper.customUrl})`
+                  : selectedWallpaper.css,
+                backgroundPosition: "center",
+                backgroundSize: wallpaper?.mode === "custom" ? "cover" : "180% 180%",
+              }}
+            >
+              <p className="relative text-xs font-semibold uppercase tracking-[0.2em] opacity-80">Preview</p>
+              <p className="relative mt-5 text-lg font-semibold">Next service</p>
+            </div>
+
+            <FormField
+              control={form.control}
+              name="timerWallpaper.enabled"
+              render={({ field }) => (
+                <FormItem className="flex items-center justify-between rounded-md bg-muted/40 p-3">
+                  <div>
+                    <FormLabel>Show wallpaper</FormLabel>
+                    <FormDescription>Turn the timer wallpaper on or off.</FormDescription>
+                  </div>
+                  <FormControl>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="timerWallpaper.mode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Wallpaper mode</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent>
+                        <SelectItem value="automatic">Automatic seasonal</SelectItem>
+                        <SelectItem value="manual">Choose a preset</SelectItem>
+                        <SelectItem value="custom">Custom image URL</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {wallpaper?.mode === "manual" && (
+                <FormField
+                  control={form.control}
+                  name="timerWallpaper.preset"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Preset</FormLabel>
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                          {wallpaperPresets.map((preset) => (
+                            <SelectItem key={preset.value} value={preset.value}>{preset.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+            </div>
+
+            {wallpaper?.mode === "custom" && (
+              <FormField
+                control={form.control}
+                name="timerWallpaper.customUrl"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Custom image URL</FormLabel>
+                    <FormControl>
+                      <Input
+                        value={field.value || ""}
+                        onChange={(event) => field.onChange(event.target.value || null)}
+                        placeholder="https://example.com/christmas-background.jpg"
+                      />
+                    </FormControl>
+                    <FormDescription>Use a public HTTPS image URL. Upload management will follow.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+          </div>
         </div>
 
         {/* Timeout Flash Toggle */}

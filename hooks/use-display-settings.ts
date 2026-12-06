@@ -48,6 +48,7 @@ export function useDisplaySettings(): UseDisplaySettingsReturn {
         textColor: data.textColor,
         logoUrl: data.logoUrl,
         transitionEffect: data.transitionEffect,
+        timerWallpaper: data.timerWallpaper,
         createdAt: data.createdAt,
         updatedAt: data.updatedAt,
       })
@@ -87,6 +88,7 @@ export function useDisplaySettings(): UseDisplaySettingsReturn {
           textColor: result.textColor,
           logoUrl: result.logoUrl,
           transitionEffect: result.transitionEffect,
+          timerWallpaper: result.timerWallpaper,
           createdAt: result.createdAt,
           updatedAt: result.updatedAt,
         })

@@ -1,3 +1,6 @@
+import type { TimerWallpaperSettings } from "@/lib/timer/wallpapers"
+import { DEFAULT_TIMER_WALLPAPER_SETTINGS } from "@/lib/timer/wallpapers"
+
 /**
  * Display Settings types for Extended Display feature
  */
@@ -30,6 +33,7 @@ export interface DisplaySettingsWithDefaults {
   textColor: string
   logoUrl: string | null
   transitionEffect: TransitionEffect
+  timerWallpaper: TimerWallpaperSettings
   createdAt?: string
   updatedAt?: string
 }
@@ -54,6 +58,7 @@ export const DEFAULT_DISPLAY_SETTINGS: Omit<DisplaySettingsWithDefaults, "profil
   textColor: "#FFFFFF",
   logoUrl: null,
   transitionEffect: "fade",
+  timerWallpaper: DEFAULT_TIMER_WALLPAPER_SETTINGS,
 }
 
 // Form data for updating display settings
@@ -64,4 +69,5 @@ export interface UpdateDisplaySettingsData {
   textColor: string
   logoUrl?: string | null
   transitionEffect: TransitionEffect
+  timerWallpaper: TimerWallpaperSettings
 }

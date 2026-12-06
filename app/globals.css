@@ -499,6 +499,20 @@ textarea:focus-visible {
   }
 }
 
+/* Live timer wallpaper motion */
+.timer-wallpaper-live {
+  animation: timer-wallpaper-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes timer-wallpaper-drift {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 80%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-wallpaper-live { animation: none; }
+}
+
 /* Grid pattern background */
 .bg-grid-white\/10 {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='m0 0h1v1h-1zm39 0h1v1h-1zm0 39h1v1h-1zm-39 0h1v1h-1z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
