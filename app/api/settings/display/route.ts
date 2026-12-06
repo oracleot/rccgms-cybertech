@@ -16,6 +16,10 @@ interface DisplaySettingsRow {
   text_color: string
   logo_url: string | null
   transition_effect: string
+  timer_wallpaper_enabled: boolean | null
+  timer_wallpaper_mode: string | null
+  timer_wallpaper_preset: string | null
+  timer_wallpaper_custom_url: string | null
   created_at: string
   updated_at: string
 }
